@@ -48,6 +48,18 @@ java_library_host {
     },
 }
 
+// On-device EXE-to-APK packaging in PetalHub uses the same pure-Java signer.
+java_library {
+    name: "apksig-device",
+    srcs: ["src/main/java/**/*.java"],
+    exclude_srcs: [
+        "src/main/java/com/android/apksig/kms/aws/**/*.java",
+        "src/main/java/com/android/apksig/kms/gcp/**/*.java",
+    ],
+    java_version: "1.8",
+    visibility: ["//vendor:__subpackages__"],
+}
+
 java_library_host {
     name: "apksig-kms-provider-aws",
     srcs: [
